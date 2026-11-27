@@ -64,8 +64,12 @@ class Meshtown < Formula
       then run `meshtown` again.
 
       The build is ad-hoc signed and not notarized. Homebrew does not set the
-      quarantine flag, so Gatekeeper shows no prompt. No root access and no
-      background services are needed.
+      quarantine flag, so Gatekeeper shows no prompt. No root access is needed
+      unless you turn on VPN mode: then the app asks for the administrator
+      password once and installs a background service for the VPN.
+
+      If you turned on VPN mode, remove its service before `brew uninstall`:
+        meshtown tunnel-service uninstall
 
       Settings and logs are kept in:
         ~/Library/Application Support/meshtown/
