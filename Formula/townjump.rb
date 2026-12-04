@@ -2,21 +2,21 @@ class Townjump < Formula
   desc "Share a local port over a peer-to-peer tunnel; Rust port of Holesail"
   homepage "https://mesh-town.github.io/townjump/"
   # The checksum list of the release pins the archives below.
-  url "https://github.com/mesh-town/townjump/releases/download/v0.1.41/SHA256SUMS"
-  sha256 "d37b199d1aa6e19a5b3fb3d7fcdcb4052b894e810957e3c8921acd216bc0ae5d"
+  url "https://github.com/mesh-town/townjump/releases/download/v0.1.44/SHA256SUMS"
+  sha256 "d2f921b8a5cf64b7a9c3cdbb6ae352e40655aafab1c546480ff8728ec83d89b5"
   license "AGPL-3.0-only"
 
   depends_on :macos
 
   resource "binary" do
     on_arm do
-      url "https://github.com/mesh-town/townjump/releases/download/v0.1.41/townjump-0.1.41-aarch64-apple-darwin.tar.gz"
-      sha256 "5d62fb9fcc517d9b83a022210d7c515cb72467930f07e31efb2530ee0d89b5ba"
+      url "https://github.com/mesh-town/townjump/releases/download/v0.1.44/townjump-0.1.44-aarch64-apple-darwin.tar.gz"
+      sha256 "cc635850289525fc45b7552e8d24864f84b6b7a5bc8d9ea007b8fd21b9f5f578"
     end
 
     on_intel do
-      url "https://github.com/mesh-town/townjump/releases/download/v0.1.41/townjump-0.1.41-x86_64-apple-darwin.tar.gz"
-      sha256 "44cd42dc8a1d9eff04bc50ed813372d6b3d8c637c9782f6e1cae0b23bc924dbc"
+      url "https://github.com/mesh-town/townjump/releases/download/v0.1.44/townjump-0.1.44-x86_64-apple-darwin.tar.gz"
+      sha256 "de1544f08d06bf27176af0f30eb77d37949c8fac3e1dac3d4c90bd6b320d91f6"
     end
   end
 
