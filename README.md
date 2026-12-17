@@ -73,6 +73,11 @@ The workflow commits the change if the formula differs. `scripts/bump_test.sh` a
 scripts offline. The `check` workflow runs `brew style`, `brew audit --strict` on both formulae, checks that
 `mesh-town.rb` is in sync, and runs those tests.
 
+`Formula/townjump.rb` is a different tool: [townjump](https://github.com/mesh-town/townjump), which shares a local
+port over a peer-to-peer tunnel (`brew install mesh-town/macos/townjump`). The release workflow of that repository
+copies its formula from `packaging/homebrew/townjump.rb`, sets the version and checksums, and commits it here. The
+workflows and scripts of this tap do not change it. Edit the formula in the townjump repository, not here.
+
 ## Licenses
 
 This tap: BSD-2-Clause (see `LICENSE`). Mesh Town itself: AGPL-3.0-only.
