@@ -3,33 +3,33 @@ class MeshTown < Formula
   desc "Reach the services on your devices from anywhere, no central server or accounts"
   homepage "https://mesh-town.github.io/"
   # The checksum list of the release pins the archives below.
-  url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.703/SHA256SUMS"
-  sha256 "61bd44fdc469d9c584dba270d429affae011290b4b2c6a6285cca766c9daad62"
+  url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.704/SHA256SUMS"
+  sha256 "f74ac1bd3db68b15664c7f6fa1eb9ec4d739d5e27c547ac0dcdb65e74592fe94"
   license "AGPL-3.0-only"
 
   depends_on :macos
 
   on_arm do
     resource "app" do
-      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.703/MeshTown-macos-arm64-0.3.703.zip"
-      sha256 "01cdb3f6c90f803068bc719a7956dfe5db47df4dc6fae39e71de4ae512863d82"
+      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.704/MeshTown-macos-arm64-0.3.704.zip"
+      sha256 "dd7d99c7605c55cce82fcdbce057d66146404b7889a2cc3d23a9adc4ce1a56fc"
     end
 
     resource "cli" do
-      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.703/meshtown-cli-0.3.703-aarch64-apple-darwin.tar.gz"
-      sha256 "1c37fae519bdf7030140adee8fef23e5607ae91ecb3ab98e55c070dcb80968b8"
+      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.704/meshtown-cli-0.3.704-aarch64-apple-darwin.tar.gz"
+      sha256 "47559d56307a04a8c47ff111551c44619b15b8856efbfad2aef85d0d2dc78df5"
     end
   end
 
   on_intel do
     resource "app" do
-      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.703/MeshTown-macos-x86_64-0.3.703.zip"
-      sha256 "edb111e3b8bdeb4d26260cc21e6eebf2c5cd57dcb8bc2ccabd2c7365c9967a0c"
+      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.704/MeshTown-macos-x86_64-0.3.704.zip"
+      sha256 "82120bb1b72eb4b97e68233c15591a7e3e51d0941ef84a86e1009f1a240212ca"
     end
 
     resource "cli" do
-      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.703/meshtown-cli-0.3.703-x86_64-apple-darwin.tar.gz"
-      sha256 "de1ef78e51cf15bbd50ef4a7f89819f3c83f4734f21a130f0c696730d7e94ad4"
+      url "https://github.com/mesh-town/meshtown-dist/releases/download/v0.3.704/meshtown-cli-0.3.704-x86_64-apple-darwin.tar.gz"
+      sha256 "29dd0370280a21242da982ac246c8417c656ad37d93d339353c69e925fbf0dc4"
     end
   end
 
