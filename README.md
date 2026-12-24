@@ -10,7 +10,8 @@ Android and OpenWrt or Keenetic routers.
 - Website: [mesh-town.github.io](https://mesh-town.github.io/)
 - Source and documentation: [mesh-town/meshtown](https://github.com/mesh-town/meshtown)
 
-This is the Homebrew tap for Mesh Town on macOS, Apple silicon (arm64) and Intel (x86_64).
+This is the Homebrew tap for Mesh Town on macOS, Apple silicon (arm64) and Intel (x86_64). It also has the
+[`townjump`](#townjump) formula.
 
 ## Install
 
@@ -35,6 +36,8 @@ meshtown --help   # command line help
 meshtown-cli      # runs the node in this terminal, Ctrl+C stops it
 ```
 
+`meshtown-cli` shares its settings with the app, so do not run both at the same time.
+
 ## Upgrade
 
 ```sh
@@ -45,14 +48,39 @@ brew upgrade meshtown
 
 ## Uninstall
 
+If you turned on the virtual network mode, remove its service first:
+
+```sh
+meshtown tunnel-service uninstall
+```
+
+Then remove the formula:
+
 ```sh
 brew uninstall meshtown
 ```
 
+Settings and logs stay in `~/Library/Application Support/meshtown/`.
+
 ## Notarization
 
-The build is ad-hoc signed and not notarized. Homebrew does not set the quarantine flag on
-downloaded files, so Gatekeeper shows no prompt. No root access and no background services are needed.
+The build is ad-hoc signed and not notarized. Homebrew does not set the quarantine flag on downloaded files, so
+Gatekeeper shows no prompt.
+
+No root access is needed unless you turn on the virtual network mode. Then the app asks for the administrator
+password once and installs a background service. See
+[Virtual network mode](https://github.com/mesh-town/meshtown/blob/main/docs/TUNNEL-MODE.md).
+
+## townjump
+
+```sh
+brew install mesh-town/macos/townjump
+```
+
+`townjump` shares a local port over a peer-to-peer tunnel. It is an unofficial Rust port of Holesail, not affiliated
+with Holesail or LIVEPORT. The command is named `townjump`, so it does not collide with the npm package `holesail`.
+Its help and messages still say `holesail`, as in the original. Source:
+[mesh-town/townjump](https://github.com/mesh-town/townjump).
 
 ## How the formula is updated
 
@@ -69,9 +97,9 @@ Then `scripts/twin.sh` writes `Formula/mesh-town.rb` from `Formula/meshtown.rb`:
 `conflicts_with` differ. Edit `meshtown.rb` only, then run `scripts/twin.sh`. An alias in `Aliases/` would not do:
 Homebrew 7 refuses to install an alias from a tap the user has not trusted yet.
 
-The workflow commits the change if the formula differs. `scripts/bump_test.sh` and `scripts/twin_test.sh` test the
+The workflow commits the change if the formula differs. It does not touch `Formula/townjump.rb`. `scripts/bump_test.sh` and `scripts/twin_test.sh` test the
 scripts offline. The `check` workflow runs `brew style`, `brew audit --strict` on both formulae, checks that
-`mesh-town.rb` is in sync, and runs those tests.
+`mesh-town.rb` is in sync, and runs those tests. It does not check `townjump.rb`.
 
 ## Licenses
 
