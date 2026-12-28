@@ -32,7 +32,7 @@ If you ran `brew tap mesh-town/macos` first, `brew install meshtown` stops with 
 ```sh
 meshtown          # starts the menu bar icon
 meshtown --help   # command line help
-meshtown-cli      # runs the node in this terminal, Ctrl+C stops it
+meshtown-cli run  # runs the node in this terminal, Ctrl+C stops it
 ```
 
 ## Upgrade

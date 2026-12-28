@@ -57,7 +57,7 @@ class Meshtown < Formula
 
       Run `meshtown` to start the menu bar icon, or `meshtown --help` for the command line help.
 
-      Run `meshtown-cli` to run the node in this terminal without the menu bar icon; Ctrl+C stops it.
+      Run `meshtown-cli run` to run the node in this terminal without the menu bar icon; Ctrl+C stops it.
       It shares its settings with the app, so do not run both at the same time.
 
       `brew upgrade` does not restart a running app: quit it from the menu bar icon,
