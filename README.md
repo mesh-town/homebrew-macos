@@ -33,7 +33,7 @@ If you ran `brew tap mesh-town/macos` first, `brew install meshtown` stops with 
 ```sh
 meshtown          # starts the menu bar icon
 meshtown --help   # command line help
-meshtown-cli      # runs the node in this terminal, Ctrl+C stops it
+meshtown-cli run  # runs the node in this terminal, Ctrl+C stops it
 ```
 
 `meshtown-cli` shares its settings with the app, so do not run both at the same time.
@@ -100,6 +100,11 @@ Homebrew 7 refuses to install an alias from a tap the user has not trusted yet.
 The workflow commits the change if the formula differs. It does not touch `Formula/townjump.rb`. `scripts/bump_test.sh` and `scripts/twin_test.sh` test the
 scripts offline. The `check` workflow runs `brew style`, `brew audit --strict` on both formulae, checks that
 `mesh-town.rb` is in sync, and runs those tests. It does not check `townjump.rb`.
+
+`Formula/townjump.rb` is a different tool: [townjump](https://github.com/mesh-town/townjump), which shares a local
+port over a peer-to-peer tunnel (`brew install mesh-town/macos/townjump`). The release workflow of that repository
+copies its formula from `packaging/homebrew/townjump.rb`, sets the version and checksums, and commits it here. The
+workflows and scripts of this tap do not change it. Edit the formula in the townjump repository, not here.
 
 ## Licenses
 
